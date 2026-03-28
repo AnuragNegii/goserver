@@ -1,18 +1,18 @@
 package main
 
-import (
-	"fmt"
+import ( "fmt"
 	"log"
 	"net/http"
+	"os"
 	"time"
 )
 
 func main() {
 	m := http.NewServeMux()
+	port := os.Getenv("PORT")
 
 	m.HandleFunc("/", handlePage)
 
-	const port = "8010"
 	srv := http.Server{
 		Handler:      m,
 		Addr:         ":" + port,
